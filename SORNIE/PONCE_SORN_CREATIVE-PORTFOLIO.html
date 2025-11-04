@@ -1,0 +1,3553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorn S. Ponce | Professional Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-violet: #8b5cf6;
+            --accent-mint: #10b981;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #e0e7ff;
+            --shadow-glow: 0 8px 32px rgba(59, 130, 246, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+            animation: float 20s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, -100px) scale(1.2); }
+            50% { transform: translate(-50px, 100px) scale(0.8); }
+            75% { transform: translate(-100px, -50px) scale(1.1); }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.9);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--secondary-blue), var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--accent-violet));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            padding: 8rem 3rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--secondary-blue), var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Education Section Title Special Styling */
+        #education .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #00ffff, #ff00ff, #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.5));
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 50px rgba(255, 0, 255, 0.8)); }
+        }
+
+        /* Hero Section - Instagram Style */
+        .hero {
+            text-align: center;
+            padding-top: 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.3), rgba(16, 185, 129, 0.2));
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(16, 185, 129, 0.3) 0%, transparent 50%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 0;
+            animation: bannerPulse 8s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        @keyframes bannerPulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding-top: 2rem;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .profile-picture {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, var(--secondary-blue), var(--accent-violet));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .profile-picture::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+            z-index: 2;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .profile-picture:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(139, 92, 246, 0.6);
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-picture .placeholder-text {
+            position: absolute;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.8);
+            display: none;
+        }
+
+        .profile-picture img:not([src]),
+        .profile-picture:not(:has(img[src])) .placeholder-text {
+            display: flex;
+        }
+
+        .hero-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff, var(--secondary-blue), var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .typewriter-container {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            padding: 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            text-align: left;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .tts-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.3);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .tts-button:hover {
+            background: rgba(59, 130, 246, 0.5);
+            transform: scale(1.1);
+        }
+
+        .tts-button.playing {
+            background: rgba(139, 92, 246, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .typewriter {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            min-height: 150px;
+        }
+
+        .typewriter-text {
+            display: inline;
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: var(--secondary-blue);
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: baseline;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Featured Stories (Photo Albums) */
+        .stories-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            padding: 0 1rem;
+        }
+
+        .story-item {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .story-ring {
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: calc(100% + 8px);
+            height: calc(100% + 8px);
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-blue), var(--accent-violet), var(--accent-mint));
+            padding: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .story-ring.active {
+            animation: rotateRing 2s linear infinite;
+        }
+
+        @keyframes rotateRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .story-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-item:hover {
+            transform: scale(1.15);
+        }
+
+        .story-item:hover .story-ring {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .story-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .story-item:hover .story-label {
+            opacity: 1;
+        }
+
+        /* Instagram-Style Photo Album Modal */
+        .album-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .album-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .instagram-viewer {
+            position: relative;
+            width: 90%;
+            max-width: 500px;
+            height: 80vh;
+            max-height: 700px;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .album-modal.active .instagram-viewer {
+            transform: scale(1);
+        }
+
+        .viewer-header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .viewer-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .viewer-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-blue), var(--accent-violet));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            overflow: hidden;
+        }
+
+        .viewer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .viewer-username {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .viewer-content {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        .photo-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .photo-slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .photo-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .photo-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .viewer-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .viewer-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .viewer-nav.prev {
+            left: 1rem;
+        }
+
+        .viewer-nav.next {
+            right: 1rem;
+        }
+
+        .viewer-nav.hidden {
+            display: none;
+        }
+
+        .viewer-indicators {
+            position: absolute;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .indicator {
+            height: 3px;
+            flex: 1;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            min-width: 30px;
+        }
+
+        .indicator.active {
+            background: var(--secondary-blue);
+        }
+
+        .viewer-footer {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .viewer-caption {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-top: 0.5rem;
+        }
+
+        .viewer-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .viewer-counter {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            z-index: 10;
+        }
+
+        .floating-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(50px) rotateX(20deg);
+            animation: cardFloat 1s ease forwards;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card:nth-child(1) { animation-delay: 1.5s; }
+        .glass-card:nth-child(2) { animation-delay: 1.7s; }
+        .glass-card:nth-child(3) { animation-delay: 1.9s; }
+        .glass-card:nth-child(4) { animation-delay: 2.1s; }
+
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.05) rotateX(0deg);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.4);
+            border-color: var(--secondary-blue);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes cardFloat {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        /* Gamer-Inspired Futuristic Education & Vision Section */
+        #education {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #education::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.05) 0%, transparent 50%);
+            animation: backgroundPulse 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Grid Background Animation */
+        .grid-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 968px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Panel Styles */
+        .gamer-panel {
+            background: rgba(10, 14, 39, 0.6);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(50px) rotateX(10deg);
+        }
+
+        .gamer-panel.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+
+        /* Glowing Border Effect */
+        .gamer-panel::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #9d4edd, #00ffff);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .gamer-panel:hover::before {
+            opacity: 0.8;
+        }
+
+        .gamer-panel:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 
+                0 20px 60px rgba(0, 255, 255, 0.3),
+                0 0 40px rgba(255, 0, 255, 0.2),
+                inset 0 0 30px rgba(0, 255, 255, 0.1);
+        }
+
+        /* Panel Header */
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .panel-header-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.8)); }
+        }
+
+        .panel-title-gamer {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', 'Poppins', sans-serif;
+        }
+
+        /* Level Indicator */
+        .level-indicator {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .level-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #ff00ff, #9d4edd);
+            border-radius: 10px;
+            transition: width 1.5s ease;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .level-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Badges */
+        .badges-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            color: #00ffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .badge:hover::before {
+            left: 100%;
+        }
+
+        .badge:hover {
+            background: rgba(0, 255, 255, 0.2);
+            border-color: #00ffff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Mission Control Panel */
+        .mission-panel {
+            background: rgba(10, 14, 39, 0.6);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-panel::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff00ff, #9d4edd, #00ffff, #ff00ff);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: borderGlow 3s ease-in-out infinite;
+            background-size: 200% 200%;
+            animation: borderGlow 3s ease-in-out infinite, gradientShift 5s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Terminal Text Effect */
+        .terminal-text {
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            font-size: 1rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .terminal-text::before {
+            content: '> ';
+            color: #00ffff;
+            font-weight: bold;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: #00ffff;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: baseline;
+        }
+
+        /* Holographic Icons */
+        .hologram-icons {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .hologram-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hologram-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: scanLine 3s infinite;
+        }
+
+        @keyframes scanLine {
+            0% { transform: translate(-100%, -100%) rotate(45deg); }
+            100% { transform: translate(100%, 100%) rotate(45deg); }
+        }
+
+        .hologram-icon:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: #00ffff;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+
+        .hologram-icon span {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+        }
+
+        .hologram-icon label {
+            font-size: 0.85rem;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Mission Progress Tracker */
+        .mission-progress {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #00ffff;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .progress-tracker {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            border-radius: 10px;
+            transition: width 2s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Radar Chart Style */
+        .skills-radar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: rgba(0, 255, 255, 0.15);
+            border-color: #00ffff;
+            transform: scale(1.05);
+        }
+
+        .skill-value {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .skill-label {
+            font-size: 0.85rem;
+            color: #00ffff;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .info-card:hover::before {
+            left: 100%;
+        }
+
+        .info-card:hover {
+            border-color: #00ffff;
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.3);
+            transform: translateX(5px);
+        }
+
+        .info-card-label {
+            font-size: 0.85rem;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card-value {
+            font-size: 1.1rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Click Ripple Effect */
+        .click-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Goals Section */
+        .goals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .goal-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
+            cursor: pointer;
+        }
+
+        .goal-card.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .goal-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(139, 92, 246, 0.4);
+            border-color: var(--accent-violet);
+        }
+
+        .goal-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .goal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--secondary-blue);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--accent-violet));
+            border-radius: 10px;
+            transition: width 1s ease;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .progress-text {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Financial Simulation Dashboard - Long-Term Vision Section */
+        #longterm {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 30%, #2d1b4e 60%, #1a1f3a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #longterm::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            animation: financialPulse 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes financialPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Title Area */
+        .financial-title-area {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .financial-main-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: 'Orbitron', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #00ffff, #10b981, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.5));
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        .financial-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+        }
+
+        .financial-subtitle.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .financial-subtitle-typing {
+            font-family: 'Courier New', monospace;
+            color: #00ffff;
+            min-height: 2rem;
+        }
+
+        /* Interactive Timeline */
+        .financial-timeline {
+            position: relative;
+            padding: 4rem 0;
+            margin: 4rem 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                rgba(0, 255, 255, 0.3) 0%,
+                rgba(16, 185, 129, 0.5) 50%,
+                rgba(255, 215, 0, 0.5) 100%);
+            transform: translateY(-50%);
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .timeline-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ffff, #10b981, #ffd700);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+            transition: width 2s ease;
+            animation: lineGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes lineGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.6); }
+            50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.8); }
+        }
+
+        .timeline-milestones {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .milestone-node {
+            flex: 1;
+            min-width: 150px;
+            max-width: 200px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px) scale(0.8);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .milestone-node.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .milestone-dot {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .milestone-dot::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00ffff, #10b981, #ffd700);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .milestone-dot:hover::before {
+            opacity: 1;
+        }
+
+        .milestone-dot:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.8);
+        }
+
+        .milestone-dot.active {
+            border-color: #00ffff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+        }
+
+        .milestone-info {
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .milestone-year {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #00ffff;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .milestone-title {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.4;
+        }
+
+        .milestone-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            min-width: 200px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+            z-index: 10;
+        }
+
+        .milestone-node:hover .milestone-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Financial Growth Chart */
+        .financial-chart-container {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .financial-chart-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #10b981, #ffd700, #00ffff);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: borderGlow 3s ease-in-out infinite;
+            background-size: 200% 200%;
+            animation: borderGlow 3s ease-in-out infinite, gradientShift 5s ease infinite;
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #00ffff, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+            margin: 2rem 0;
+        }
+
+        .chart-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.2;
+        }
+
+        .chart-line {
+            stroke: #00ffff;
+            stroke-width: 3;
+            fill: none;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 3s ease-in-out forwards;
+        }
+
+        @keyframes drawLine {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .chart-point {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chart-point:hover {
+            r: 8;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        .chart-tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            color: #ffffff;
+            font-size: 0.9rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        /* Motivational Visuals */
+        .motivational-section {
+            position: relative;
+            padding: 4rem 0;
+            margin: 4rem 0;
+        }
+
+        .floating-coins {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .coin {
+            position: absolute;
+            font-size: 2rem;
+            color: #ffd700;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+            animation: floatUp 15s infinite ease-in;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .progress-ring-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem 0;
+        }
+
+        .progress-ring {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .progress-ring-svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-bg {
+            fill: none;
+            stroke: rgba(0, 255, 255, 0.2);
+            stroke-width: 10;
+        }
+
+        .progress-ring-fill {
+            fill: none;
+            stroke: url(#progressGradient);
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-dasharray: 565.48;
+            stroke-dashoffset: 565.48;
+            transition: stroke-dashoffset 2s ease;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.6));
+        }
+
+        .progress-ring-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #00ffff;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .progress-ring-percent {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ffff, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .progress-ring-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .inspirational-quotes {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .quote-card {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .quote-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quote-card.visible::before {
+            left: 100%;
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #ffffff;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #00ffff;
+            font-weight: 600;
+        }
+
+        /* Ending Message */
+        .financial-ending {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .ending-statement {
+            font-size: 1.5rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+            position: relative;
+        }
+
+        .ending-statement.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ending-statement::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ffff, #10b981, #ffd700);
+            transition: width 1s ease 0.5s;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+        }
+
+        .ending-statement.visible::after {
+            width: 80%;
+        }
+
+        .signature-emblem {
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #00ffff, #10b981, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 2rem 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1s forwards;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5));
+        }
+
+        .signature-tagline {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.5s forwards;
+        }
+
+        /* Conclusion Section */
+        .conclusion {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 58, 138, 0.3));
+        }
+
+        .conclusion-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: var(--text-secondary);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .conclusion-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .signature {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0;
+            background: linear-gradient(135deg, var(--secondary-blue), var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .social-icon.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+            border-color: var(--secondary-blue);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+
+            .hero-banner {
+                height: 300px;
+            }
+
+            .profile-picture {
+                width: 140px;
+                height: 140px;
+                font-size: 4rem;
+            }
+
+            .hero-name {
+                font-size: 2rem;
+            }
+
+            .hero-tagline {
+                font-size: 1rem;
+            }
+
+            .typewriter-container {
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .typewriter {
+                font-size: 0.9rem;
+            }
+
+            .stories-container {
+                gap: 1rem;
+                margin-top: 2rem;
+            }
+
+            .story-item {
+                width: 70px;
+                height: 70px;
+            }
+
+            .story-image {
+                font-size: 1.5rem;
+            }
+
+            .story-label {
+                font-size: 0.65rem;
+            }
+
+            .instagram-viewer {
+                width: 100%;
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+
+            .viewer-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .viewer-nav.prev {
+                left: 0.5rem;
+            }
+
+            .viewer-nav.next {
+                right: 0.5rem;
+            }
+
+            .viewer-counter {
+                bottom: 0.5rem;
+                right: 0.5rem;
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .viewer-footer {
+                padding: 1rem;
+            }
+
+            .viewer-caption {
+                font-size: 0.85rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 6rem 1.5rem;
+            }
+
+            /* Financial Dashboard Responsive */
+            .financial-main-title {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+
+            .financial-subtitle {
+                font-size: 1rem;
+            }
+
+            .timeline-milestones {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+
+            .milestone-node {
+                max-width: 100%;
+                min-width: 100%;
+            }
+
+            .timeline-line {
+                display: none;
+            }
+
+            .financial-chart-container {
+                padding: 1.5rem;
+            }
+
+            .chart-wrapper {
+                height: 300px;
+            }
+
+            .progress-ring {
+                width: 150px;
+                height: 150px;
+            }
+
+            .progress-ring-svg {
+                width: 150px;
+                height: 150px;
+            }
+
+            .progress-ring-percent {
+                font-size: 2rem;
+            }
+
+            .quote-text {
+                font-size: 1.1rem;
+            }
+
+            .ending-statement {
+                font-size: 1.2rem;
+            }
+
+            .signature-emblem {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Chart Animation */
+        .chart-container {
+            margin: 2rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .chart-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .chart-label {
+            width: 150px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .chart-bar-visual {
+            flex: 1;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chart-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--accent-violet));
+            border-radius: 15px;
+            transition: width 1.5s ease;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .chart-value {
+            margin-left: 1rem;
+            font-weight: 600;
+            color: var(--secondary-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">Sorn S. Ponce</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#goals">Goals</a></li>
+                <li><a href="#longterm">Vision</a></li>
+                <li><a href="#conclusion">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Instagram Style -->
+    <section id="hero" class="hero">
+        <div class="hero-banner">
+            <!-- Replace this src with your background image -->
+            <img src="img/sornie backg.jpg" alt="Background" id="backgroundImage">
+        </div>
+        <div class="section-container">
+            <div class="hero-content">
+                <!-- Profile Picture -->
+                <div class="profile-container">
+                    <div class="profile-picture">
+                        <!-- Replace this src with your profile image -->
+                        <!-- To change: Update the src attribute below with your image URL -->
+                        <img src="img/SORNIEPROF.jpg"Profile" id="profileImage" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="placeholder-text">👤</span>
+                    </div>
+                    <h1 class="hero-name" id="heroName">Sorn S. Ponce</h1>
+                    <p class="hero-tagline" id="heroTagline">Aspiring Financial Manager | Driven. Disciplined. Determined.</p>
+                </div>
+
+                <!-- Typewriter Introduction -->
+                <div class="typewriter-container">
+                    <button class="tts-button" id="ttsButton" title="Listen to Introduction">
+                        🔊
+                    </button>
+                    <div class="typewriter" id="typewriter">
+                        <span class="typewriter-text" id="typewriterText"></span>
+                        <span class="typewriter-cursor"></span>
+                    </div>
+                </div>
+
+                <!-- Featured Stories (Photo Albums) -->
+                <div class="stories-container">
+                    <div class="story-item" data-album="education">
+                        <div class="story-ring"></div>
+                        <div class="story-image">
+                            <span>🎓</span>
+                        </div>
+                        <div class="story-label">Education</div>
+                    </div>
+                    <div class="story-item" data-album="passion">
+                        <div class="story-ring"></div>
+                        <div class="story-image">
+                            <span>💫</span>
+                        </div>
+                        <div class="story-label">Passion</div>
+                    </div>
+                    <div class="story-item" data-album="vision">
+                        <div class="story-ring"></div>
+                        <div class="story-image">
+                            <span>🎯</span>
+                        </div>
+                        <div class="story-label">Vision</div>
+                    </div>
+                    <div class="story-item" data-album="values">
+                        <div class="story-ring"></div>
+                        <div class="story-image">
+                            <span>❤️</span>
+                        </div>
+                        <div class="story-label">Values</div>
+                    </div>
+                    <div class="story-item" data-album="goals">
+                        <div class="story-ring"></div>
+                        <div class="story-image">
+                            <span>🏆</span>
+                        </div>
+                        <div class="story-label">Goals</div>
+                    </div>
+                    <div class="story-item" data-album="achievements">
+                        <div class="story-ring"></div>
+                        <div class="story-image">
+                            <span>⭐</span>
+                        </div>
+                        <div class="story-label">Achievements</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram-Style Photo Album Modal -->
+    <div class="album-modal" id="albumModal">
+        <div class="instagram-viewer">
+            <div class="viewer-header">
+                <div class="viewer-user">
+                    <div class="viewer-avatar">
+                        <img src="https://via.placeholder.com/32/3b82f6/ffffff?text=P" alt="User" id="viewerAvatar">
+                    </div>
+                    <div class="viewer-username" id="viewerUsername">Sorn S. Ponce</div>
+                </div>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="viewer-indicators" id="viewerIndicators"></div>
+            <div class="viewer-content" id="viewerContent">
+                <!-- Slides will be inserted here -->
+            </div>
+            <div class="viewer-nav prev" id="prevBtn">‹</div>
+            <div class="viewer-nav next" id="nextBtn">›</div>
+            <div class="viewer-counter" id="viewerCounter"></div>
+            <div class="viewer-footer">
+                <div class="viewer-title" id="viewerTitle"></div>
+                <div class="viewer-caption" id="viewerCaption"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Education & Vision Section - Gamer-Inspired Futuristic Dashboard -->
+    <section id="education">
+        <div class="grid-background"></div>
+        <div class="section-container">
+            <h2 class="section-title">EDUCATION & VISION</h2>
+            <div class="dashboard-container">
+                <!-- Education Panel -->
+                <div class="gamer-panel">
+                    <div class="panel-header">
+                        <span class="panel-header-icon">🎓</span>
+                        <h3 class="panel-title-gamer">EDUCATION DASHBOARD</h3>
+                    </div>
+                    
+                    <!-- Current Role Card -->
+                    <div class="info-card">
+                        <div class="info-card-label">CURRENT ROLE</div>
+                        <div class="info-card-value">3rd-Year BSBA Student</div>
+                        <div class="info-card-value" style="font-size: 0.95rem; color: #00ffff; margin-top: 0.5rem;">Major in Financial Management</div>
+                    </div>
+
+                    <!-- School Card -->
+                    <div class="info-card">
+                        <div class="info-card-label">INSTITUTION</div>
+                        <div class="info-card-value">Bukidnon State University</div>
+                        <div class="info-card-value" style="font-size: 0.95rem; color: #00ffff; margin-top: 0.5rem;">Impasugong Satellite Campus</div>
+                    </div>
+
+                    <!-- Objective Card -->
+                    <div class="info-card">
+                        <div class="info-card-label">OBJECTIVE</div>
+                        <div class="info-card-value" style="font-size: 1rem;">To become a licensed financial manager</div>
+                    </div>
+
+                    <!-- Level Indicator -->
+                    <div class="level-indicator">
+                        <div class="level-label">
+                            <span>LEVEL 3: COLLEGE STUDENT</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="level-bar">
+                            <div class="level-fill" style="width: 75%"></div>
+                        </div>
+                        <div style="color: #00ffff; font-size: 0.85rem; margin-top: 0.5rem; text-align: center;">75% to Graduation</div>
+                    </div>
+
+                    <!-- Badges -->
+                    <div class="badges-container">
+                        <div class="badge">
+                            <span>⭐</span>
+                            <span>Dean's Lister</span>
+                        </div>
+                        <div class="badge">
+                            <span>💡</span>
+                            <span>Financial Literacy Advocate</span>
+                        </div>
+                        <div class="badge">
+                            <span>📈</span>
+                            <span>Academic Excellence</span>
+                        </div>
+                        <div class="badge">
+                            <span>🎯</span>
+                            <span>Goal-Oriented</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vision & Mission Panel -->
+                <div class="mission-panel">
+                    <div class="panel-header">
+                        <span class="panel-header-icon">🚀</span>
+                        <h3 class="panel-title-gamer">MISSION CONTROL</h3>
+                    </div>
+
+                    <!-- Mission Statement -->
+                    <div class="terminal-text" id="missionText">
+                        <span id="missionTextContent"></span>
+                        <span class="typing-cursor"></span>
+                    </div>
+
+                    <!-- Holographic Icons -->
+                    <div class="hologram-icons">
+                        <div class="hologram-icon">
+                            <span>💪</span>
+                            <label>Effort</label>
+                        </div>
+                        <div class="hologram-icon">
+                            <span>⚖️</span>
+                            <label>Discipline</label>
+                        </div>
+                        <div class="hologram-icon">
+                            <span>🔄</span>
+                            <label>Adaptability</label>
+                        </div>
+                    </div>
+
+                    <!-- Skills Radar -->
+                    <div class="skills-radar">
+                        <div class="skill-item">
+                            <div class="skill-value">85%</div>
+                            <div class="skill-label">Financial Planning</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-value">80%</div>
+                            <div class="skill-label">Discipline</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-value">90%</div>
+                            <div class="skill-label">Dedication</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-value">75%</div>
+                            <div class="skill-label">Adaptability</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-value">88%</div>
+                            <div class="skill-label">Integrity</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-value">82%</div>
+                            <div class="skill-label">Growth Mindset</div>
+                        </div>
+                    </div>
+
+                    <!-- Mission Progress Tracker -->
+                    <div class="mission-progress">
+                        <div class="progress-header">
+                            <span>MISSION PROGRESS</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-tracker">
+                            <div class="progress-fill" id="missionProgressFill" style="width: 0%"></div>
+                        </div>
+                        <div style="color: #00ffff; font-size: 0.85rem; margin-top: 1rem; text-align: center;">
+                            Journey to Financial Independence
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Short-Term Goals Section -->
+    <section id="goals">
+        <div class="section-container">
+            <h2 class="section-title">Short-Term Goals (1-3 Years)</h2>
+            <div class="goals-container">
+                <div class="goal-card">
+                    <span class="goal-icon">🎓</span>
+                    <h3 class="goal-title">Finish College</h3>
+                    <p>Complete Bachelor of Science in Business Administration, majoring in Financial Management</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 80%"></div>
+                    </div>
+                    <div class="progress-text">80% Complete</div>
+                </div>
+                <div class="goal-card">
+                    <span class="goal-icon">📝</span>
+                    <h3 class="goal-title">Pass Civil Service Exam</h3>
+                    <p>Obtain professional certification through Civil Service or Licensure Examination</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 30%"></div>
+                    </div>
+                    <div class="progress-text">30% Complete</div>
+                </div>
+                <div class="goal-card">
+                    <span class="goal-icon">✈️</span>
+                    <h3 class="goal-title">Work Abroad (Japan)</h3>
+                    <p>Secure employment opportunities in Japan to gain international experience</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 15%"></div>
+                    </div>
+                    <div class="progress-text">15% Complete</div>
+                </div>
+                <div class="goal-card">
+                    <span class="goal-icon">🏠</span>
+                    <h3 class="goal-title">Acquire Assets</h3>
+                    <p>Purchase house, phone, motorcycle, and car through strategic financial planning</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 20%"></div>
+                    </div>
+                    <div class="progress-text">20% Complete</div>
+                </div>
+                <div class="goal-card">
+                    <span class="goal-icon">📱</span>
+                    <h3 class="goal-title">Start Investments</h3>
+                    <p>Begin building wealth through insurance, retirement plans, and stock investments</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 25%"></div>
+                    </div>
+                    <div class="progress-text">25% Complete</div>
+                </div>
+                <div class="goal-card">
+                    <span class="goal-icon">💼</span>
+                    <h3 class="goal-title">Career Growth</h3>
+                    <p>Establish myself as a financial professional and build a strong professional network</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 35%"></div>
+                    </div>
+                    <div class="progress-text">35% Complete</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Long-Term Vision - Financial Simulation Dashboard -->
+    <section id="longterm">
+        <div class="section-container">
+            <!-- Title Area -->
+            <div class="financial-title-area">
+                <h2 class="financial-main-title">Long-Term Vision: Financial Independence</h2>
+                <div class="financial-subtitle">
+                    <div class="financial-subtitle-typing" id="financialSubtitleTyping"></div>
+                </div>
+            </div>
+
+            <!-- Interactive Timeline -->
+            <div class="financial-timeline">
+                <div class="timeline-line">
+                    <div class="timeline-line-fill" id="timelineLineFill"></div>
+                </div>
+                <div class="timeline-milestones" id="timelineMilestones">
+                    <div class="milestone-node" data-year="2025">
+                        <div class="milestone-dot">🎓</div>
+                        <div class="milestone-info">
+                            <div class="milestone-year">2025</div>
+                            <div class="milestone-title">Graduate & Start Career</div>
+                        </div>
+                        <div class="milestone-tooltip">
+                            Complete BSBA degree and begin professional journey in financial management. Establish career foundation.
+                        </div>
+                    </div>
+                    <div class="milestone-node" data-year="2027">
+                        <div class="milestone-dot">💼</div>
+                        <div class="milestone-info">
+                            <div class="milestone-year">2027</div>
+                            <div class="milestone-title">Build Stable Income & Savings</div>
+                        </div>
+                        <div class="milestone-tooltip">
+                            Achieve financial stability through consistent income and disciplined savings. Target: ₱200,000 savings.
+                        </div>
+                    </div>
+                    <div class="milestone-node" data-year="2032">
+                        <div class="milestone-dot">📈</div>
+                        <div class="milestone-info">
+                            <div class="milestone-year">2032</div>
+                            <div class="milestone-title">Begin Investments & Insurance</div>
+                        </div>
+                        <div class="milestone-tooltip">
+                            Start building investment portfolio with stocks, insurance, and retirement plans. Diversify assets.
+                        </div>
+                    </div>
+                    <div class="milestone-node" data-year="2038">
+                        <div class="milestone-dot">🏠</div>
+                        <div class="milestone-info">
+                            <div class="milestone-year">2038</div>
+                            <div class="milestone-title">Acquire House, Car & Assets</div>
+                        </div>
+                        <div class="milestone-tooltip">
+                            Purchase major assets including house, car, and other investments. Build tangible wealth.
+                        </div>
+                    </div>
+                    <div class="milestone-node" data-year="2045">
+                        <div class="milestone-dot">💰</div>
+                        <div class="milestone-info">
+                            <div class="milestone-year">2045</div>
+                            <div class="milestone-title">Build Business Ventures & Stock Portfolio</div>
+                        </div>
+                        <div class="milestone-tooltip">
+                            Expand into business ventures and grow stock portfolio. Maximize wealth accumulation.
+                        </div>
+                    </div>
+                    <div class="milestone-node" data-year="2055">
+                        <div class="milestone-dot">🌅</div>
+                        <div class="milestone-info">
+                            <div class="milestone-year">2055</div>
+                            <div class="milestone-title">Achieve Financial Independence & Retirement</div>
+                        </div>
+                        <div class="milestone-tooltip">
+                            Complete financial independence achieved. Freedom to pursue passions and help others achieve their goals.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Growth Chart -->
+            <div class="financial-chart-container">
+                <h3 class="chart-title">Financial Growth Projection</h3>
+                <div class="chart-wrapper">
+                    <svg class="chart-canvas" id="financialChart" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00ffff;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#10b981;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00ffff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Grid lines will be drawn by JS -->
+                        <!-- Chart line and points will be drawn by JS -->
+                    </svg>
+                    <div class="chart-tooltip" id="chartTooltip"></div>
+                </div>
+            </div>
+
+            <!-- Motivational Visuals -->
+            <div class="motivational-section">
+                <div class="floating-coins" id="floatingCoins"></div>
+                
+                <!-- Progress Ring -->
+                <div class="progress-ring-container">
+                    <div class="progress-ring">
+                        <svg class="progress-ring-svg" width="200" height="200">
+                            <circle class="progress-ring-bg" cx="100" cy="100" r="90"></circle>
+                            <circle class="progress-ring-fill" cx="100" cy="100" r="90" id="progressRingFill"></circle>
+                        </svg>
+                        <div class="progress-ring-text">
+                            <div class="progress-ring-percent" id="progressRingPercent">65%</div>
+                            <div class="progress-ring-label">Progress to Independence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inspirational Quotes -->
+                <div class="inspirational-quotes">
+                    <div class="quote-card">
+                        <div class="quote-text">"Financial freedom begins with disciplined decisions."</div>
+                        <div class="quote-author">— Sorn S. Ponce</div>
+                    </div>
+                    <div class="quote-card">
+                        <div class="quote-text">"Grow today, reap tomorrow."</div>
+                        <div class="quote-author">— Sorn S. Ponce</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ending Message -->
+            <div class="financial-ending">
+                <div class="ending-statement" id="endingStatement">
+                    My long-term goal is to secure financial independence by the age of 55 — not just for comfort, but to prove that discipline and hard work lead to true freedom.
+                </div>
+                <div class="signature-emblem">Sorn S. Ponce</div>
+                <div class="signature-tagline">Financial Dreamer | Future Achiever</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="conclusion" class="conclusion">
+        <div class="section-container">
+            <div class="conclusion-text">
+                In life, I value my money and the effort behind earning it. Every peso represents hours of work, dedication, and sacrifice. This understanding drives me to make wise financial decisions, invest strategically, and build a future that honors both my hard work and my dreams. I believe that financial independence is not just about wealth—it's about freedom, security, and the ability to help others achieve their goals.
+            </div>
+            <div class="signature">— Sorn S. Ponce</div>
+            <div class="social-icons">
+                <a href="#" class="social-icon" title="LinkedIn">in</a>
+                <a href="https://www.facebook.com/share/17iL3WqmQM/?mibextid=wwXIfr" class="social-icon" title="Facebook">f</a>
+                <a href="mailto:sorn@example.com" class="social-icon" title="Email">@</a>
+            </div>
+            <p style="margin-top: 3rem; color: var(--text-secondary); opacity: 0.7;">Thank you for visiting my portfolio</p>
+        </div>
+    </section>
+
+    <script>
+        // Create animated background particles
+        function createParticles() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 300 + 100;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                bgAnimation.appendChild(particle);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Typewriter Effect
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Photo Album Data with Captions
+        const photoAlbums = {
+            education: {
+                title: 'Education Journey',
+                photos: [
+                    { icon: '🎓', text: 'Bukidnon State University', caption: 'Pursuing my dreams at Bukidnon State University, where excellence meets opportunity. Every day is a step closer to my goals.' },
+                    { icon: '📚', text: 'BSBA Financial Management', caption: 'Mastering the art of financial management through dedicated study and real-world application. Building the foundation for my future career.' },
+                    { icon: '📖', text: 'Academic Excellence', caption: 'Striving for excellence in every subject, balancing academic rigor with practical learning experiences.' },
+                    { icon: '✍️', text: 'Continuous Learning', caption: 'Learning never stops. I embrace every opportunity to grow, adapt, and excel in my field.' },
+                    { icon: '🎯', text: 'Career Preparation', caption: 'Preparing for the professional world through internships, projects, and networking opportunities.' },
+                    { icon: '💼', text: 'Professional Development', caption: 'Building skills, connections, and expertise that will shape my career in financial management.' }
+                ]
+            },
+            passion: {
+                title: 'My Passion',
+                photos: [
+                    { icon: '💰', text: 'Financial Planning', caption: 'Helping individuals and businesses achieve their financial goals through strategic planning and smart decision-making.' },
+                    { icon: '📈', text: 'Investment Strategies', caption: 'Analyzing market trends and developing investment strategies that create long-term wealth and security.' },
+                    { icon: '💡', text: 'Financial Literacy', caption: 'Promoting financial education to empower others to make informed financial decisions.' },
+                    { icon: '🤝', text: 'Helping Others', caption: 'Using my knowledge to guide others toward financial independence and success.' },
+                    { icon: '📊', text: 'Market Analysis', caption: 'Diving deep into market data to understand trends, opportunities, and risks.' },
+                    { icon: '🎯', text: 'Goal Achievement', caption: 'Turning financial dreams into reality through disciplined planning and execution.' }
+                ]
+            },
+            vision: {
+                title: 'Vision & Dreams',
+                photos: [
+                    { icon: '🏔️', text: 'Financial Independence', caption: 'My ultimate goal: achieving financial independence by age 55, living life on my own terms.' },
+                    { icon: '🌟', text: 'Career Success', caption: 'Building a successful career as a financial manager, making a positive impact in the industry.' },
+                    { icon: '🌍', text: 'International Experience', caption: 'Expanding my horizons through international work opportunities, especially in Japan.' },
+                    { icon: '💎', text: 'Wealth Building', caption: 'Creating generational wealth through smart investments and strategic financial planning.' },
+                    { icon: '🚀', text: 'Growth & Progress', caption: 'Continuously growing, learning, and evolving to reach new heights in my personal and professional life.' },
+                    { icon: '🎊', text: 'Achieving Goals @ 55', caption: 'The milestone I\'m working toward: complete financial freedom and the ability to help others achieve their dreams.' }
+                ]
+            },
+            values: {
+                title: 'Core Values',
+                photos: [
+                    { icon: '⚖️', text: 'Discipline', caption: 'Discipline in all endeavors. Staying focused on goals even when challenges arise.' },
+                    { icon: '💪', text: 'Dedication', caption: 'Dedicated to continuous learning and improvement, never settling for mediocrity.' },
+                    { icon: '✨', text: 'Integrity', caption: 'Maintaining the highest standards of integrity in all financial decisions and professional relationships.' },
+                    { icon: '🙏', text: 'Respect', caption: 'Respecting money and the effort behind earning it. Every peso represents hard work and sacrifice.' },
+                    { icon: '📈', text: 'Growth Mindset', caption: 'Embracing challenges as opportunities for growth and learning.' },
+                    { icon: '❤️', text: 'Value-Driven', caption: 'Making decisions based on core values that guide my personal and professional life.' }
+                ]
+            },
+            goals: {
+                title: 'My Goals',
+                photos: [
+                    { icon: '🎓', text: 'Finish College', caption: 'Complete my Bachelor\'s degree in Business Administration with honors and distinction.' },
+                    { icon: '📝', text: 'Pass Licensure Exam', caption: 'Achieve professional certification through Civil Service or Licensure Examination to validate my expertise.' },
+                    { icon: '✈️', text: 'Work in Japan', caption: 'Secure employment opportunities in Japan to gain international experience and cultural exposure.' },
+                    { icon: '🏠', text: 'Acquire Assets', caption: 'Purchase house, phone, motorcycle, and car through strategic financial planning and smart saving.' },
+                    { icon: '📱', text: 'Start Investments', caption: 'Begin building wealth through insurance, retirement plans, and stock investments for long-term growth.' },
+                    { icon: '💼', text: 'Career Growth', caption: 'Establish myself as a respected financial professional and build a strong network of industry connections.' }
+                ]
+            },
+            achievements: {
+                title: 'Achievements',
+                photos: [
+                    { icon: '⭐', text: 'Academic Excellence', caption: 'Maintaining high academic standards while balancing multiple responsibilities and commitments.' },
+                    { icon: '🏆', text: 'Personal Growth', caption: 'Continuously developing skills, knowledge, and character to become the best version of myself.' },
+                    { icon: '💪', text: 'Self-Discipline', caption: 'Cultivating strong self-discipline that enables me to stay focused and achieve my goals.' },
+                    { icon: '📚', text: 'Knowledge Gained', caption: 'Acquiring valuable knowledge and insights that will serve me throughout my career.' },
+                    { icon: '🎯', text: 'Goals Set', caption: 'Setting clear, measurable goals and creating actionable plans to achieve them.' },
+                    { icon: '🌟', text: 'Future Ready', caption: 'Preparing myself for future opportunities and challenges in the financial industry.' }
+                ]
+            }
+        };
+
+        // Instagram Viewer State
+        let currentAlbum = null;
+        let currentSlideIndex = 0;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        // Instagram-Style Viewer Functions
+        function openAlbum(albumKey) {
+            const album = photoAlbums[albumKey];
+            if (!album) return;
+
+            currentAlbum = album;
+            currentSlideIndex = 0;
+
+            const modal = document.getElementById('albumModal');
+            const viewerContent = document.getElementById('viewerContent');
+            const viewerTitle = document.getElementById('viewerTitle');
+            const viewerIndicators = document.getElementById('viewerIndicators');
+            const viewerUsername = document.getElementById('viewerUsername');
+            const viewerAvatar = document.getElementById('viewerAvatar');
+
+            // Set username and avatar
+            viewerUsername.textContent = document.getElementById('heroName').textContent;
+            const profileImg = document.getElementById('profileImage');
+            if (profileImg && profileImg.src) {
+                viewerAvatar.src = profileImg.src;
+            }
+
+            // Clear previous content
+            viewerContent.innerHTML = '';
+            viewerIndicators.innerHTML = '';
+
+            // Create slides
+            album.photos.forEach((photo, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'photo-slide';
+                if (index === 0) slide.classList.add('active');
+                slide.innerHTML = `
+                    <div class="photo-content">
+                        <span style="font-size: 5rem; margin-bottom: 1rem;">${photo.icon}</span>
+                        <span style="font-size: 1.2rem; opacity: 0.9;">${photo.text}</span>
+                    </div>
+                `;
+                viewerContent.appendChild(slide);
+
+                // Create indicator
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator';
+                if (index === 0) indicator.classList.add('active');
+                viewerIndicators.appendChild(indicator);
+            });
+
+            // Update UI
+            updateViewer();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateViewer() {
+            if (!currentAlbum) return;
+
+            const slides = document.querySelectorAll('.photo-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const viewerTitle = document.getElementById('viewerTitle');
+            const viewerCaption = document.getElementById('viewerCaption');
+            const viewerCounter = document.getElementById('viewerCounter');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            // Update slides
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlideIndex);
+            });
+
+            // Update indicators
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlideIndex);
+            });
+
+            // Update content
+            const currentPhoto = currentAlbum.photos[currentSlideIndex];
+            viewerTitle.textContent = currentPhoto.text;
+            viewerCaption.textContent = currentPhoto.caption;
+            viewerCounter.textContent = `${currentSlideIndex + 1} / ${currentAlbum.photos.length}`;
+
+            // Update navigation buttons
+            prevBtn.classList.toggle('hidden', currentSlideIndex === 0);
+            nextBtn.classList.toggle('hidden', currentSlideIndex === currentAlbum.photos.length - 1);
+        }
+
+        function nextSlide() {
+            if (!currentAlbum) return;
+            if (currentSlideIndex < currentAlbum.photos.length - 1) {
+                currentSlideIndex++;
+                updateViewer();
+            }
+        }
+
+        function prevSlide() {
+            if (!currentAlbum) return;
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                updateViewer();
+            }
+        }
+
+        function closeAlbum() {
+            const modal = document.getElementById('albumModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            currentAlbum = null;
+            currentSlideIndex = 0;
+        }
+
+        // Text-to-Speech Functionality
+        let speechSynthesis = null;
+        let isSpeaking = false;
+
+        function speakText() {
+            const text = document.getElementById('typewriterText').textContent;
+            const ttsButton = document.getElementById('ttsButton');
+            
+            if (!text) return;
+
+            // Stop if already speaking
+            if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                isSpeaking = false;
+                ttsButton.classList.remove('playing');
+                ttsButton.innerHTML = '🔊';
+                return;
+            }
+
+            // Check if browser supports speech synthesis
+            if (!('speechSynthesis' in window)) {
+                alert('Text-to-speech is not supported in your browser.');
+                return;
+            }
+
+            // Create speech
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Try to find a male voice (prefer deeper/male voices)
+            const voices = window.speechSynthesis.getVoices();
+            const maleVoices = voices.filter(voice => 
+                voice.name.toLowerCase().includes('male') || 
+                voice.name.toLowerCase().includes('david') ||
+                voice.name.toLowerCase().includes('daniel') ||
+                voice.name.toLowerCase().includes('thomas') ||
+                voice.name.toLowerCase().includes('james') ||
+                voice.name.toLowerCase().includes('alex') ||
+                voice.name.toLowerCase().includes('en-gb') ||
+                voice.name.toLowerCase().includes('en-us')
+            );
+            
+            if (maleVoices.length > 0) {
+                utterance.voice = maleVoices[0];
+            }
+            
+            // Configure voice settings for better quality
+            utterance.rate = 0.9;
+            utterance.pitch = 0.8;
+            utterance.volume = 1;
+            
+            // Update button state
+            isSpeaking = true;
+            ttsButton.classList.add('playing');
+            ttsButton.innerHTML = '⏸️';
+            
+            utterance.onend = () => {
+                isSpeaking = false;
+                ttsButton.classList.remove('playing');
+                ttsButton.innerHTML = '🔊';
+            };
+            
+            utterance.onerror = () => {
+                isSpeaking = false;
+                ttsButton.classList.remove('playing');
+                ttsButton.innerHTML = '🔊';
+            };
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Load voices when available
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                // Voices loaded
+            };
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate progress bars
+                    if (entry.target.classList.contains('goal-card')) {
+                        const progressBar = entry.target.querySelector('.progress-bar');
+                        if (progressBar) {
+                            const width = progressBar.style.width;
+                            progressBar.style.width = '0%';
+                            setTimeout(() => {
+                                progressBar.style.width = width;
+                            }, 200);
+                        }
+                    }
+                    
+                    // Animate values list
+                    if (entry.target.classList.contains('info-panel')) {
+                        const valuesList = entry.target.querySelectorAll('.values-list li');
+                        valuesList.forEach((li, index) => {
+                            setTimeout(() => {
+                                li.classList.add('visible');
+                            }, index * 200);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            // Observe sections
+            document.querySelectorAll('.section-title').forEach(el => observer.observe(el));
+            document.querySelectorAll('.gamer-panel').forEach(el => observer.observe(el));
+            document.querySelectorAll('.mission-panel').forEach(el => observer.observe(el));
+            document.querySelectorAll('.goal-card').forEach(el => observer.observe(el));
+            document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+            document.querySelectorAll('.chart-container').forEach(el => observer.observe(el));
+            
+            // Observe conclusion elements
+            const conclusionText = document.querySelector('.conclusion-text');
+            if (conclusionText) observer.observe(conclusionText);
+            
+            // Animate social icons
+            const socialIcons = document.querySelectorAll('.social-icon');
+            socialIcons.forEach((icon, index) => {
+                setTimeout(() => {
+                    icon.classList.add('visible');
+                }, 1000 + (index * 100));
+            });
+
+            // Typewriter effect for hero introduction
+            const typewriterText = document.getElementById('typewriterText');
+            if (typewriterText) {
+                const fullText = "Hi! I'm Sorn S. Ponce, a 21-year-old from Zone 3, Kibenton, Impasugong, Bukidnon. I am currently pursuing a Bachelor of Science in Business Administration, majoring in Financial Management at Bukidnon State University. My journey is one of continuous growth, where I balance academic excellence with real-world preparation. I am passionate about financial planning, investment strategies, and helping others achieve their financial goals. Through discipline, dedication, and a clear vision, I aim to build a successful career in finance while maintaining strong values and a commitment to personal development.";
+                
+                setTimeout(() => {
+                    typeWriter(typewriterText, fullText, 30);
+                }, 1000);
+            }
+
+            // Story click handlers
+            document.querySelectorAll('.story-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const albumKey = this.getAttribute('data-album');
+                    openAlbum(albumKey);
+                    
+                    // Animate story ring
+                    const ring = this.querySelector('.story-ring');
+                    ring.classList.add('active');
+                    setTimeout(() => ring.classList.remove('active'), 2000);
+                });
+            });
+
+            // TTS Button
+            const ttsButton = document.getElementById('ttsButton');
+            if (ttsButton) {
+                ttsButton.addEventListener('click', speakText);
+            }
+
+            // Instagram Viewer Navigation
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const modalClose = document.getElementById('modalClose');
+            const albumModal = document.getElementById('albumModal');
+            const viewerContent = document.getElementById('viewerContent');
+
+            if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+            if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+            
+            if (modalClose) {
+                modalClose.addEventListener('click', closeAlbum);
+            }
+            
+            if (albumModal) {
+                albumModal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeAlbum();
+                    }
+                });
+            }
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                const modal = document.getElementById('albumModal');
+                if (modal && modal.classList.contains('active')) {
+                    if (e.key === 'Escape') {
+                        closeAlbum();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevSlide();
+                    } else if (e.key === 'ArrowRight') {
+                        nextSlide();
+                    }
+                }
+            });
+
+            // Swipe gestures for mobile
+            if (viewerContent) {
+                viewerContent.addEventListener('touchstart', function(e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+
+                viewerContent.addEventListener('touchend', function(e) {
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                }, { passive: true });
+
+                // Mouse drag support
+                let isDragging = false;
+                let dragStartX = 0;
+
+                viewerContent.addEventListener('mousedown', function(e) {
+                    isDragging = true;
+                    dragStartX = e.clientX;
+                });
+
+                viewerContent.addEventListener('mousemove', function(e) {
+                    if (isDragging) {
+                        // Visual feedback can be added here
+                    }
+                });
+
+                viewerContent.addEventListener('mouseup', function(e) {
+                    if (isDragging) {
+                        const dragEndX = e.clientX;
+                        const diff = dragStartX - dragEndX;
+                        if (Math.abs(diff) > 50) {
+                            if (diff > 0) {
+                                nextSlide();
+                            } else {
+                                prevSlide();
+                            }
+                        }
+                        isDragging = false;
+                    }
+                });
+
+                viewerContent.addEventListener('mouseleave', function() {
+                    isDragging = false;
+                });
+            }
+
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        // Swipe left - next
+                        nextSlide();
+                    } else {
+                        // Swipe right - previous
+                        prevSlide();
+                    }
+                }
+            }
+
+            // Terminal typing effect for mission text
+            const missionText = "To become a resilient and hardworking individual who grows through effort, discipline, and adaptability — helping others achieve financial success and stability.";
+            const missionTextContent = document.getElementById('missionTextContent');
+            if (missionTextContent) {
+                setTimeout(() => {
+                    typeWriter(missionTextContent, missionText, 30);
+                }, 1500);
+            }
+
+            // Mission progress animation on scroll
+            const missionProgressFill = document.getElementById('missionProgressFill');
+            const progressPercent = document.getElementById('progressPercent');
+            
+            function updateMissionProgress() {
+                const educationSection = document.getElementById('education');
+                if (!educationSection) return;
+                
+                const rect = educationSection.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                const sectionHeight = rect.height;
+                const scrollProgress = Math.max(0, Math.min(1, (windowHeight - rect.top) / (windowHeight + sectionHeight)));
+                
+                const progress = Math.floor(scrollProgress * 100);
+                if (missionProgressFill) {
+                    missionProgressFill.style.width = progress + '%';
+                }
+                if (progressPercent) {
+                    progressPercent.textContent = progress + '%';
+                }
+            }
+
+            window.addEventListener('scroll', updateMissionProgress);
+            updateMissionProgress();
+
+            // Click ripple effect for gamer panels
+            document.querySelectorAll('.gamer-panel, .mission-panel, .info-card, .badge, .skill-item').forEach(element => {
+                element.addEventListener('click', function(e) {
+                    const ripple = document.createElement('div');
+                    ripple.className = 'click-ripple';
+                    
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+
+            // Animate level bar on scroll
+            const levelFill = document.querySelector('.level-fill');
+            if (levelFill) {
+                observer.observe(levelFill);
+                const levelObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const width = entry.target.style.width;
+                            entry.target.style.width = '0%';
+                            setTimeout(() => {
+                                entry.target.style.width = width;
+                            }, 200);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                levelObserver.observe(levelFill);
+            }
+
+            // Financial Dashboard Initialization
+            initFinancialDashboard();
+        });
+
+        // Financial Dashboard Functions
+        function initFinancialDashboard() {
+            // Typing effect for subtitle
+            const subtitleTyping = document.getElementById('financialSubtitleTyping');
+            if (subtitleTyping) {
+                const subtitleText = "Building wealth and preparing for retirement at 55 — a journey of discipline, investment, and growth.";
+                setTimeout(() => {
+                    typeWriter(subtitleTyping, subtitleText, 40);
+                }, 500);
+            }
+
+            // Observe timeline milestones
+            const milestoneNodes = document.querySelectorAll('.milestone-node');
+            milestoneNodes.forEach((node, index) => {
+                observer.observe(node);
+                node.style.transitionDelay = `${index * 0.1}s`;
+            });
+
+            // Observe quote cards
+            document.querySelectorAll('.quote-card').forEach(card => {
+                observer.observe(card);
+            });
+
+            // Observe ending statement
+            const endingStatement = document.getElementById('endingStatement');
+            if (endingStatement) {
+                observer.observe(endingStatement);
+            }
+
+            // Draw financial chart
+            drawFinancialChart();
+
+            // Create floating coins
+            createFloatingCoins();
+
+            // Animate timeline line fill
+            animateTimelineLine();
+
+            // Animate progress ring
+            animateProgressRing();
+        }
+
+        // Draw Financial Growth Chart
+        function drawFinancialChart() {
+            const svg = document.getElementById('financialChart');
+            if (!svg) return;
+
+            const width = 800;
+            const height = 400;
+            const padding = 60;
+            const chartWidth = width - padding * 2;
+            const chartHeight = height - padding * 2;
+
+            // Chart data
+            const data = [
+                { year: 2025, value: 5, label: '₱50K', savings: '₱50,000' },
+                { year: 2027, value: 15, label: '₱200K', savings: '₱200,000' },
+                { year: 2032, value: 35, label: '₱500K', savings: '₱500,000' },
+                { year: 2038, value: 55, label: '₱2M', savings: '₱2,000,000' },
+                { year: 2045, value: 75, label: '₱5M', savings: '₱5,000,000' },
+                { year: 2055, value: 100, label: '₱10M+', savings: '₱10,000,000+' }
+            ];
+
+            // Draw grid
+            const gridGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            gridGroup.setAttribute('class', 'chart-grid');
+            
+            // Horizontal grid lines
+            for (let i = 0; i <= 5; i++) {
+                const y = padding + (chartHeight / 5) * i;
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', padding);
+                line.setAttribute('y1', y);
+                line.setAttribute('x2', width - padding);
+                line.setAttribute('y2', y);
+                line.setAttribute('stroke', 'rgba(0, 255, 255, 0.2)');
+                line.setAttribute('stroke-width', '1');
+                gridGroup.appendChild(line);
+            }
+
+            // Vertical grid lines
+            for (let i = 0; i <= data.length - 1; i++) {
+                const x = padding + (chartWidth / (data.length - 1)) * i;
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', x);
+                line.setAttribute('y1', padding);
+                line.setAttribute('x2', x);
+                line.setAttribute('y2', height - padding);
+                line.setAttribute('stroke', 'rgba(0, 255, 255, 0.2)');
+                line.setAttribute('stroke-width', '1');
+                gridGroup.appendChild(line);
+            }
+
+            svg.appendChild(gridGroup);
+
+            // Draw line
+            const pathData = data.map((point, index) => {
+                const x = padding + (chartWidth / (data.length - 1)) * index;
+                const y = height - padding - (chartHeight / 100) * point.value;
+                return `${index === 0 ? 'M' : 'L'} ${x} ${y}`;
+            }).join(' ');
+
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            line.setAttribute('d', pathData);
+            line.setAttribute('class', 'chart-line');
+            line.setAttribute('stroke', 'url(#lineGradient)');
+            line.setAttribute('stroke-width', '4');
+            svg.appendChild(line);
+
+            // Draw points
+            data.forEach((point, index) => {
+                const x = padding + (chartWidth / (data.length - 1)) * index;
+                const y = height - padding - (chartHeight / 100) * point.value;
+
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', x);
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', '6');
+                circle.setAttribute('class', 'chart-point');
+                circle.setAttribute('fill', '#00ffff');
+                circle.setAttribute('stroke', '#ffffff');
+                circle.setAttribute('stroke-width', '2');
+                circle.setAttribute('data-year', point.year);
+                circle.setAttribute('data-savings', point.savings);
+                circle.style.cursor = 'pointer';
+                svg.appendChild(circle);
+
+                // Add year labels
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', x);
+                text.setAttribute('y', height - padding + 25);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('fill', '#00ffff');
+                text.setAttribute('font-size', '12');
+                text.setAttribute('font-family', 'Orbitron, sans-serif');
+                text.textContent = point.year;
+                svg.appendChild(text);
+            });
+
+            // Add tooltip interaction
+            const tooltip = document.getElementById('chartTooltip');
+            document.querySelectorAll('.chart-point').forEach(point => {
+                point.addEventListener('mouseenter', function(e) {
+                    const year = this.getAttribute('data-year');
+                    const savings = this.getAttribute('data-savings');
+                    tooltip.textContent = `${year} – ${savings} savings target`;
+                    tooltip.style.opacity = '1';
+                    tooltip.style.left = (e.pageX - tooltip.offsetWidth / 2) + 'px';
+                    tooltip.style.top = (e.pageY - tooltip.offsetHeight - 10) + 'px';
+                });
+
+                point.addEventListener('mousemove', function(e) {
+                    tooltip.style.left = (e.pageX - tooltip.offsetWidth / 2) + 'px';
+                    tooltip.style.top = (e.pageY - tooltip.offsetHeight - 10) + 'px';
+                });
+
+                point.addEventListener('mouseleave', function() {
+                    tooltip.style.opacity = '0';
+                });
+            });
+
+            // Animate chart on scroll
+            const chartObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        line.style.animation = 'drawLine 3s ease-in-out forwards';
+                    }
+                });
+            }, { threshold: 0.3 });
+            chartObserver.observe(document.querySelector('.financial-chart-container'));
+        }
+
+        // Create Floating Coins
+        function createFloatingCoins() {
+            const container = document.getElementById('floatingCoins');
+            if (!container) return;
+
+            const coinCount = 8;
+            for (let i = 0; i < coinCount; i++) {
+                const coin = document.createElement('div');
+                coin.className = 'coin';
+                coin.textContent = '💰';
+                coin.style.left = Math.random() * 100 + '%';
+                coin.style.animationDelay = Math.random() * 15 + 's';
+                coin.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                container.appendChild(coin);
+            }
+        }
+
+        // Animate Timeline Line Fill
+        function animateTimelineLine() {
+            const lineFill = document.getElementById('timelineLineFill');
+            if (!lineFill) return;
+
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        lineFill.style.width = '100%';
+                    }
+                });
+            }, { threshold: 0.3 });
+            timelineObserver.observe(document.querySelector('.financial-timeline'));
+        }
+
+        // Animate Progress Ring
+        function animateProgressRing() {
+            const progressRing = document.getElementById('progressRingFill');
+            const progressPercent = document.getElementById('progressRingPercent');
+            if (!progressRing || !progressPercent) return;
+
+            const progressObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const circumference = 2 * Math.PI * 90;
+                        const percent = 65;
+                        const offset = circumference - (percent / 100) * circumference;
+                        progressRing.style.strokeDashoffset = offset;
+                        progressPercent.textContent = percent + '%';
+                    }
+                });
+            }, { threshold: 0.5 });
+            progressObserver.observe(document.querySelector('.progress-ring-container'));
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+
+        // Add ripple effect to goal cards
+        document.querySelectorAll('.goal-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(59, 130, 246, 0.3)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
